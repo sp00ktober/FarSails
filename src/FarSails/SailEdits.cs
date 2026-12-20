@@ -18,6 +18,6 @@ public static class SailEdits
             .Where(value => !value.Leaves.Single().StartsWith("SV_", StringComparison.OrdinalIgnoreCase)).ToList();
         foreach (var value in vertexData)
             value.Replace("0");
-        program.Covers(vertexData.SelectMany(value => value.Leaves).Distinct().ToArray());
+        program.RequireCovered(vertexData.SelectMany(value => value.Leaves).Distinct().ToArray());
     }
 }

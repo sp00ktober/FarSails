@@ -1,0 +1,31 @@
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "sp00ktober"
+name = "FarSails"
+description = "Mac fix: shows a Dyson swarm's solar sails from afar, which the game leaves out when it runs on a Mac (Wine, CrossOver, Game Porting Toolkit)."
+websiteUrl = "https://github.com/sp00ktober/FarSails"
+containsNsfwContent = false
+
+[package.dependencies]
+xiaoye97-BepInEx = "5.4.17"
+sp00ktober-ShaderLoader = "0.2.0"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./dist/package"
+
+[[build.copy]]
+source = "./dist/FarSails"
+target = "./plugins"
+
+[[build.copy]]
+source = "./LICENSE"
+target = "./"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["dyson-sphere-program"]
+categories = ["dyson", "cosmetic"]

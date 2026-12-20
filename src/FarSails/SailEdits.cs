@@ -10,13 +10,14 @@ public static class SailEdits
 {
     public const string Shader = "VF Shaders/Dyson Sphere/Solar Sail Inst (Far)";
 
-    public static EditSet Set() => new EditSet("farsails", Shader).Edit(p => p.Is(Stage.Vertex), ZeroVertexData);
+    public static EditSet Set() => new EditSet("farsails", Shader).Edit(program => program.Is(Stage.Vertex), ZeroVertexData);
 
-    private static void ZeroVertexData(Program p)
+    private static void ZeroVertexData(Program program)
     {
-        var read = p.Values(ValueKind.Interpolant).Where(v => !v.Leaves.Single().StartsWith("SV_", StringComparison.OrdinalIgnoreCase));
-        foreach (var value in read)
+        var vertexData = program.Values(ValueKind.Interpolant)
+            .Where(value => !value.Leaves.Single().StartsWith("SV_", StringComparison.OrdinalIgnoreCase)).ToList();
+        foreach (var value in vertexData)
             value.Replace("0");
-        p.Covers(read.SelectMany(v => v.Leaves).Distinct().ToArray());
+        program.Covers(vertexData.SelectMany(value => value.Leaves).Distinct().ToArray());
     }
 }

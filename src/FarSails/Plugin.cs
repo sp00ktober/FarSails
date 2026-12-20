@@ -5,12 +5,10 @@ using ShaderLoader;
 namespace FarSails;
 
 // Shows solar sails from afar on a Mac: registers the edited sail shader and puts it on every swarm's material.
-[BepInPlugin(Guid, "FarSails", "0.1.0")]
+[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
 [BepInDependency(ShaderLoader.Plugin.Guid)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Guid = "dsp.farsails";
-
     private void Awake()
     {
         if (!Host.IsMac())
@@ -19,7 +17,7 @@ public sealed class Plugin : BaseUnityPlugin
             return;
         }
         Shaders.Add(SailEdits.Set());
-        Harmony.CreateAndPatchAll(typeof(Plugin), Guid);
+        Harmony.CreateAndPatchAll(typeof(Plugin), MyPluginInfo.PLUGIN_GUID);
     }
 
     // Init makes the swarm's material. Without a built shader the game's stays; the loader logs why.

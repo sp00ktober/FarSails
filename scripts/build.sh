@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Builds the mod (dist/FarSails) against mods/shaderloader's dist and runs the tests on the installed game's shader.
+# Builds the mod (dist/FarSails) and runs the tests, which need GAME_DIR, the folder of an installed game.
+# ShaderLoader must be built in ../shaderloader, or pass its build with -p:ShaderLoaderDist=<folder>.
 set -euo pipefail
-root="$(cd "$(dirname "$0")/.." && pwd)"
-source "$root/../../scripts/env.sh"
-export GAME_DIR
-dotnet build "$root/src/FarSails" -c Release -nologo -v q
-dotnet test "$root/tests/FarSails.Tests" -c Release -nologo
+cd "$(dirname "$0")/.."
+dotnet build src/FarSails -c Release -nologo -v q "$@"
+dotnet test tests/FarSails.Tests -c Release -nologo "$@"

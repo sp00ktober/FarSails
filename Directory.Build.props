@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ShaderLoaderDist Condition="'$(ShaderLoaderDist)' == ''">$(MSBuildThisFileDirectory)../shaderloader/dist/ShaderLoader</ShaderLoaderDist>
+  </PropertyGroup>
+  <!-- Analyzers; what they report is in .editorconfig, and scripts/lint.sh turns it into errors. -->
+  <PropertyGroup>
+    <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <CopyDocumentationFileToOutputDirectory>false</CopyDocumentationFileToOutputDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.Analyzers" Version="5.1.0" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

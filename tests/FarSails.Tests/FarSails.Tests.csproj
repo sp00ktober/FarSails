@@ -1,0 +1,13 @@
+<Project Sdk="MSTest.Sdk/3.8.2">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ShaderLoaderDist Condition="'$(ShaderLoaderDist)' == ''">$(MSBuildThisFileDirectory)../../../shaderloader/dist/ShaderLoader</ShaderLoaderDist>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/FarSails/SailEdits.cs" />
+    <Reference Include="ShaderLoader.Core" HintPath="$(ShaderLoaderDist)/ShaderLoader.Core.dll" />
+    <Reference Include="AssetsTools.NET" HintPath="$(ShaderLoaderDist)/AssetsTools.NET.dll" />
+    <Reference Include="AssetRipper.Primitives" HintPath="$(ShaderLoaderDist)/AssetRipper.Primitives.dll" />
+    <Content Include="$(ShaderLoaderDist)/shaderloader-template.bundle" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -8,7 +8,7 @@ using ShaderLoader.Edits;
 
 namespace FarSails.Tests;
 
-// The edit on the shader of the installed game (GAME_DIR).
+// The edit on the shader of the installed game (GameDir).
 [TestClass]
 public class SailEditsTests
 {
@@ -17,11 +17,18 @@ public class SailEditsTests
     [ClassInitialize]
     public static void Open(TestContext _)
     {
-        var game = Environment.GetEnvironmentVariable("GAME_DIR");
+        var game = Environment.GetEnvironmentVariable("GameDir");
         if (string.IsNullOrEmpty(game))
-            Assert.Inconclusive("GAME_DIR is not set");
+            return;
         var template = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "shaderloader-template.bundle"));
         _builder = new ShaderBuilder(Path.Combine(game, "DSPGAME_Data"), template);
+    }
+
+    [TestInitialize]
+    public void RequireGame()
+    {
+        if (_builder == null)
+            Assert.Inconclusive("GameDir is not set");
     }
 
     [ClassCleanup]

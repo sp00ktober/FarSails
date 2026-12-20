@@ -1,6 +1,8 @@
 <Project Sdk="MSTest.Sdk/3.8.2">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <!-- Exit code 8 is "no test ran": every test is skipped without a game. -->
+    <TestingPlatformCommandLineArguments>--ignore-exit-code 8</TestingPlatformCommandLineArguments>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/FarSails/SailEdits.cs" />

@@ -21,7 +21,7 @@ is kept per program name in `d3dm/` of the user's cache folder; test the mod onl
 ## Build
 - Clone and build [ShaderLoader](https://github.com/sp00ktober/ShaderLoader) into `../shaderloader`, or pass
   `-p:ShaderLoaderDist=<folder of a release>` to the scripts.
-- `scripts/build.sh` builds `dist/FarSails` and runs the tests on the shader of the installed game (`GAME_DIR`, skipped without
+- `scripts/build.sh` builds `dist/FarSails` and runs the tests on the shader of the installed game (`GameDir`, skipped without
   it). One of them fails once the game no longer needs this mod.
 - `scripts/lint.sh` runs the checks, `scripts/package.sh` packs the mod for Thunderstore.
 

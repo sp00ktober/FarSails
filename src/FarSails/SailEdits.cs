@@ -14,7 +14,7 @@ public static class SailEdits
 
     private static void ZeroVertexData(Program program)
     {
-        var vertexData = program.Values(ValueKind.Interpolant)
+        var vertexData = program.Values(ValueKind.StageInput)
             .Where(value => !value.Leaves.Single().StartsWith("SV_", StringComparison.OrdinalIgnoreCase)).ToList();
         foreach (var value in vertexData)
             value.Replace("0");

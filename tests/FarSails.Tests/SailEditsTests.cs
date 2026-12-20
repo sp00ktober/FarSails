@@ -32,7 +32,7 @@ public class SailEditsTests
     public void GameShaderReadsVertexData()
     {
         var read = new List<string>();
-        Vertex(Set(p => read.AddRange(p.Values(ValueKind.Interpolant).SelectMany(v => v.Leaves))));
+        Vertex(Set(p => read.AddRange(p.Values(ValueKind.StageInput).SelectMany(v => v.Leaves))));
         Assert.IsTrue(read.Any(name => !name.StartsWith("SV_", StringComparison.OrdinalIgnoreCase)), string.Join(", ", read));
     }
 

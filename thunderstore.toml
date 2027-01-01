@@ -19,7 +19,7 @@ outdir = "./dist/package"
 
 [[build.copy]]
 source = "./dist/FarSails"
-target = "./plugins"
+target = "./plugins/FarSails"
 
 [[build.copy]]
 source = "./LICENSE"
